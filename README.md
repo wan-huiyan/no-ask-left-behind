@@ -100,6 +100,10 @@ itself. Later rounds took it to 70 the next day; a sixth re-score, after slides 
 AI client profiles are built from each person's own dated words; anything else is marked inferred. They live in
 `~/.claude/client-personas/`, **never in a repo**.
 
+After each client call, `/imposter-client` checks the AI clients against it: the three questions each one predicted
+(saved before the call) are scored against what the real person asked, and the rate of specific hits goes in that
+profile's changelog before the profile is refreshed from the call.
+
 ## Traps both skills guard against
 
 - **The builder marking its own work.** The re-score is always a different agent.
@@ -123,6 +127,10 @@ AI client profiles are built from each person's own dated words; anything else i
 
 ## Version history
 
+- **1.3.0** (2026-12-08): `imposter-client` 1.3.0 adds a check after each client call. Before the call, save each AI
+  client's predicted top three questions; after it, a fresh agent scores them against the raw transcript and the
+  specific-hit rate goes in the profile's changelog. A real test of each AI client that costs no evidence. The idea of testing against evidence the
+  model has not seen comes from [nuwa-skill](https://github.com/alchaincyf/nuwa-skill).
 - **1.2.3** (2026-11-26): new 85-second film, back to the shorter story and its flat, bold-colour look. It now
   matches the skills: the checklist rows are requirements in plain words with the call each came from, the loop has
   the five steps (step 1 on its own, 5 going back to 2), the tally runs to 70 of 84, and the AI clients are built
