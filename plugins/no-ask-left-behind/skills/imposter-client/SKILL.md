@@ -10,8 +10,8 @@ description: |
   goes out. Runs as one loop with /no-ask-left-behind (either can start): that skill checks we answered what they
   asked; this one checks it lands.
 author: "Huiyan Wan, built with Claude (Anthropic)"
-version: 1.2.0
-date: 2026-11-24
+version: 1.3.0
+date: 2026-12-08
 ---
 
 # AI clients
@@ -79,13 +79,15 @@ Sections (one heading each):
 6. Tone and vocabulary: the words they use, and the jargon that loses them.
 7. **Impersonation brief:** numbered rules for an actor agent playing them.
 8. Known gaps: what we do not know about them.
+9. Changelog: one line per refresh, plus the prediction hit rate from each call ("After the client call", below).
 
 Rules:
 - Every claim carries a dated quote with its source (transcript timestamp, email date). Anything else is marked
   **(inferred)**.
 - Read the raw transcript where you can. An AI meeting summary repeats its own transcription errors, and a figure that
   differs from the slide is usually a mishearing, not the client's mistake.
-- After each new call, **add** quotes and keep the old ones. Back up the file first (`<file>.bak-YYYY-MM-DD`).
+- After each new call, first score the AI client's predictions against it ("After the client call", below). Then
+  **add** quotes and keep the old ones. Back up the file first (`<file>.bak-YYYY-MM-DD`).
 
 ## Step 2: run an interview round
 
@@ -117,6 +119,41 @@ Report honestly which of the two happened. "Happy at the 4-round cap" is not "pa
 with the AI client's reason. A trust score of 3 that means "I would check it against my own data" usually cannot be
 fixed with wording. Say so instead of rewording until it goes away.
 
+If a client call on this deliverable is coming, save each AI client's predicted questions now (next section,
+part 1).
+
+## After the client call: check what the AI clients predicted
+
+An interview can only show that an AI client agrees with its own profile. The client call is a test it cannot have
+seen: what the real person actually asked. It costs no evidence. The call's words still go into the profile; they
+just get compared with the predictions first.
+
+1. **Before the call, save the predictions.** From the last interview round, on the exact version the client will
+   see, copy each AI client's "three things it would ask on the call" (Step 2) into
+   `~/.claude/client-personas/<client>/predictions/<YYYY-MM-DD>-<person>.md`, with the deliverable's name and version.
+   Not in the profile: a later AI client must not read its own old guesses. A prediction saved after the call starts
+   is not a test.
+2. **After the call, score them before you refresh the profile.** A fresh agent (a cheaper tier is fine) gets only the
+   predictions file, the raw call transcript (not the AI summary) and the deliverable version the client saw. Not the
+   profile. For each prediction it says:
+   - **hit**: the person asked it in substance, meaning their question makes the same demand, not just touches the
+     same topic. Quote their line with its timestamp. Mark it **generic** if any reader would have asked it ("where
+     is this number from?"). Only the specific hits show the profile works.
+   - **answered in the deliverable**: it never came up, and the deliverable already answers it (name the slide or
+     section). A weak miss: they may not have asked because the answer was there.
+   - **miss**: it never came up and the deliverable does not answer it.
+
+   It also lists every question that person asked that nobody predicted. If the person did not speak on the call,
+   there is no score.
+3. **Record the hit rate in the profile's changelog**, one line. The hit rate counts specific hits only; report the
+   generic ones beside it. For example: `2026-03-14 call, results deck v3: 1 of 3 specific hits (+1 generic);
+   1 answered on slide 6; unpredicted: "can we split this by region?"`.
+4. **Then refresh the profile from the call** (Step 1). The unpredicted questions matter most: they show what the
+   profile is missing.
+
+Read the hit rate across several calls, not one: three predictions a call is a tiny sample. A run of misses means the
+profile is stale or built from the wrong sources; refresh it before the next deliverable.
+
 ## Traps (each one happened)
 
 - **An AI client that has read the repo** "understands" jargon the client never saw. Give it only the profile and the
@@ -138,3 +175,9 @@ fixed with wording. Say so instead of rewording until it goes away.
   "One loop, two skills" section is identical in both skills.
 - 1.2.0, 2026-11-25: renamed from `client-stand-ins`; "stand-in" is now "AI client". Its partner skill `dig-till-done` is
   now `no-ask-left-behind`. Nothing in the method changed.
+- 1.3.0, 2026-12-08: new section "After the client call", a check that costs no evidence. Before a client call, save
+  each AI client's predicted top three questions outside the profile; after it, a fresh agent scores them against the
+  raw transcript and the deliverable the client saw (specific hit, generic hit, answered in the deliverable, miss, plus
+  unpredicted questions), and the specific-hit rate goes in the profile's changelog before the profile is refreshed
+  from the call. Adapted from the validation idea in nuwa-skill: test against
+  evidence the model has not seen.
