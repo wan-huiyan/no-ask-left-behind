@@ -3,7 +3,7 @@ name: no-ask-left-behind
 description: "Use when a client deliverable (an analysis, a results page, a deck, a report) has to answer what the client actually asked for across one or more calls or emails, and the work should keep going until it does. Turns the client's asks into a durable numbered checklist from the transcripts, then loops: brainstorm what would close each open ask, dig, rebuild the draft, verify against the checklist (blind number checks, a strict re-score) and with AI clients (/imposter-client, either skill can start the loop), take a default on each open question, and go again, until the only items left need a human ruling, the client's own answer, or a date that has not come. Triggers: 'list his asks and check we met them', 'keep digging until his checklist is met', 'have we met the client's expectation?', 'run this in a loop with the client's asks as goals', 'review our output against what they asked'."
 metadata:
   author: "Huiyan Wan, built with Claude (Anthropic)"
-  version: "2.1.0"
+  version: "2.2.0"
   created: "2026-11-17"
 ---
 
@@ -102,6 +102,10 @@ Against the list:
    draft, never against what exists in a file. Writes three sections: (1) counts by status with the change from the
    last round, (2) items closable now, each with a concrete spec, or "None", (3) rulings needed, merged across every
    defaults file, each with what flips if overruled. Updates only the Status column.
+3. **Whole-draft word sweep** (cheaper model, after every round that edits the draft): search the full text of every
+   page, hidden ones included, for the scope and naming words the round touched (what is in the pilot vs a later
+   phase, the word used for the period or cycle, the name of each tool or helper, example labels) and list every pair of pages that now
+   say different things. A per-slide check passes each page on its own and misses these.
 
 With the interview:
 
@@ -137,6 +141,11 @@ Stop when both hold:
 
 Do not stop on a met count. Report "met only under an unconfirmed default" separately, so defaults never pass for
 agreement, and say whether the interview stopped on scores or on the round cap: happy at the cap is not passed.
+
+**Compare rounds by slide, not by position.** When a round adds, moves or removes a main slide, page numbers shift
+under you: compare below-4 slides by a stable slide id, and stop if a round does not reduce that set (its own edits
+may have created the new low scores). Renumber every open question and checklist reference to the final page numbers
+before the human reads them, and say on the questions page which version the numbers refer to.
 
 Expect diminishing returns: on the first run round 1 moved the most (38 → 62), later rounds were verification and polish
 (+3, +2). One round there cost 5–6 agents, about 1.4M subagent tokens and 55–70 minutes.
@@ -237,3 +246,8 @@ I do differently next time? Then:
   section is identical in `/imposter-client`.
 - **2.1.0, 2026-11-25.** Renamed from `dig-till-done`; its partner skill `client-stand-ins` is now `imposter-client`, and
   "stand-in" is now "AI client". Nothing in the method changed.
+- **2.2.0, 2026-12-05.** A six-round overnight deck loop stopped on its own stop test: main slides below 4 went from 5
+  to 8 in the last round. Several new low scores came from contradictions the round's own edits created between pages
+  (scope labelled "later phase" on one page and listed as included on another), which every per-slide check passed;
+  one round also added a main slide, which shifted page numbers in the questions log. Added the whole-draft word sweep
+  to verify, and the rule to compare rounds by slide id and renumber references before the human reads them.

@@ -78,6 +78,8 @@ You:    Interview the AI clients on this rendered deck.            ← /imposter
 - the re-score's "closable now" list is None: everything left waits on a person, the client or a date;
 - every main slide scores 4 or more on understanding and trust, or 4 interview rounds have run.
 
+Also stop if a round does not reduce the set of slides below 4: its own edits may have created the new low scores.
+
 Say which one stopped it. Happy at the round cap is not the same as passed. Do not stop on a met count.
 
 On its first client run (before the two skills were joined), the checklist loop took 84 asks from two calls through
@@ -92,6 +94,7 @@ itself. Later rounds took it to 70 the next day; a sixth re-score, after slides 
 | Dig | strongest model, one per open ask that needs analysis |
 | Build the draft | strongest model |
 | Number check | cheaper model: trace every figure to a file, recompute every percentage |
+| Word sweep | cheaper model: search every page of the edited draft for scope and naming words, and list pages that now contradict each other |
 | Blind verify | cheaper model: its own query from source, never the dig's tables |
 | Strict re-score | strongest model, **never the builder** |
 | AI client interview | one top-tier agent per AI client, given only its profile and the rendered slides |
@@ -127,6 +130,9 @@ profile's changelog before the profile is refreshed from the call.
 
 ## Version history
 
+- **1.5.0** (2026-12-23): `no-ask-left-behind` 2.2.0 (used privately since 5 Dec). After each round that edits the draft, a
+  search of the whole draft finds pages that now contradict each other, which slide-by-slide checks miss. Rounds are
+  compared by a stable slide id, not by page number, and the loop stops if a round does not reduce the slides below 4.
 - **1.4.0** (2026-12-23): `imposter-client` 1.5.0. Profiles now start from a list of every call and email, and an agent
   opens the original behind every quote, belief and habit: when 31 past decisions in two client profiles were checked
   this way, 19 needed a correction. Profiles record whose objection it is, the client's own definitions and what they
