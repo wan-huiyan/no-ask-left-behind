@@ -25,8 +25,8 @@ Two things kept going wrong with client work:
 
 1. **Asks got lost.** The asks were spread across hour-long calls, and "have we covered
    everything?" was answered from memory. Some asks never made it onto any list.
-2. **We were the only reviewers, and we already knew the data.** The client's honest reaction ("I don't understand
-   exactly what this is", "does this match my numbers?", "what do I do on Monday?") only arrived on the call.
+2. **We were the only reviewers, and we already knew the data.** The client's honest reaction (what is this chart
+   counting, does it agree with our own figures, what should we do about it) only arrived on the call.
 
 ## Install
 
@@ -119,14 +119,19 @@ profile's changelog before the profile is refreshed from the call.
 
 - AI clients are only as good as their profiles. With one short call behind a profile, expect guesses marked inferred.
 - An AI client is not the client. It brings likely reactions forward; it does not replace showing the client.
-- It is token-heavy: a checklist round ran 5–6 agents and 55–90 minutes; two AI clients over four rounds is up to eight
-  top-tier agents.
+- It is token-heavy: a checklist round ran 5–6 agents and 55–90 minutes; two AI clients over four rounds is eight
+  top-tier agents, or up to 24 if every interview is run three times.
 - The joined loop (brainstorm step, AI client questions as checklist rows, one stop rule) is the method as now written;
   the two halves were first run separately. Built and tested on slide decks and results pages for one analytics
   client. Other deliverable types should work, but have not been run.
 
 ## Version history
 
+- **1.4.0** (2026-12-23): `imposter-client` 1.5.0. Profiles now start from a list of every call and email, and an agent
+  opens the original behind every quote, belief and habit: when 31 past decisions in two client profiles were checked
+  this way, 19 needed a correction. Profiles record whose objection it is, the client's own definitions and what they
+  already run. A must-fix that rests on a client's belief needs its source opened first. Also included, from `imposter-client` 1.4.0 (used privately since 13 Dec): rules against invented quotes and beliefs, three interviews and the median when a slide
+  scores 3 or 4, and a fair way to tell whether a profile change helped. `no-ask-left-behind` is unchanged.
 - **1.3.0** (2026-12-08): `imposter-client` 1.3.0 adds a check after each client call. Before the call, save each AI
   client's predicted top three questions; after it, a fresh agent scores them against the raw transcript and the
   specific-hit rate goes in the profile's changelog. A real test of each AI client that costs no evidence. The idea of testing against evidence the
