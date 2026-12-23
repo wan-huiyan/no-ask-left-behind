@@ -20,6 +20,23 @@ it("tally.py reproduces the committed output, and the README quotes its summary 
   assert.ok(readFileSync(resolve(ROOT, "README.md"), "utf-8").includes(summary), `README lacks: ${summary}`);
 });
 
+it("tally.py fails when a saved prediction is missing from the score sheet, or a quote is empty", () => {
+  for (const [change, reason] of [
+    [(s) => s.predictions.pop(), /predictions\.md has P1, P2, P3; the score sheet has P1, P2$/m],
+    [(s) => { s.unpredicted[0].quote = ""; }, /quote not found/],
+  ]) {
+    const copy = mkdtempSync(join(tmpdir(), "scoring-"));
+    cpSync(EXAMPLE, copy, { recursive: true });
+    const file = join(copy, "score-sheet.json");
+    const sheet = JSON.parse(readFileSync(file, "utf-8"));
+    change(sheet);
+    writeFileSync(file, JSON.stringify(sheet));
+    const r = tally(copy);
+    assert.notEqual(r.status, 0, r.stdout);
+    assert.match(r.stderr, reason);
+  }
+});
+
 it("tally.py fails when a quoted question is not on the call", () => {
   const copy = mkdtempSync(join(tmpdir(), "scoring-"));
   cpSync(EXAMPLE, copy, { recursive: true });

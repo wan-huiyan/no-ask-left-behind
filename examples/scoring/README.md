@@ -22,4 +22,4 @@ The verdicts are the ones in the skill ([After the client call](../../plugins/no
 
 In real use a fresh agent scores from the predictions, the raw transcript and the deck, without the profile. Here the
 verdicts were written by hand to show the format. `tally.py` only checks that each quote is really on the timestamped
-line of `call-2.md`, that each prediction is in `predictions.md`, and then counts.
+line of `call-2.md`, that the sheet scores every prediction in `predictions.md` and no others, and then counts.

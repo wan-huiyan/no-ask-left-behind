@@ -4,6 +4,7 @@
 Usage: python3 tally.py [folder]   (folder holds score-sheet.json, call-2.md, predictions.md)
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -14,9 +15,14 @@ predictions = (folder / "predictions.md").read_text(encoding="utf-8")
 
 
 def on_call(time, quote):
-    if not any(line.startswith(f"[{time}]") and quote in line for line in call):
+    if not quote.strip() or not any(line.startswith(f"[{time}]") and quote in line for line in call):
         sys.exit(f"quote not found on the {time} line of call-2.md: {quote}")
 
+
+saved = re.findall(r"(?m)^- (\w+): ", predictions)
+scored = [p["id"] for p in sheet["predictions"]]
+if sorted(saved) != sorted(scored):  # a prediction left off the sheet would raise the hit rate
+    sys.exit(f"predictions.md has {', '.join(saved) or 'none'}; the score sheet has {', '.join(scored) or 'none'}")
 
 rows, counts = [], {"specific": 0, "generic": 0, "answered": 0, "miss": 0}
 for p in sheet["predictions"]:
