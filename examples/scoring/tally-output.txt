@@ -1,0 +1,7 @@
+P1  specific hit                 00:09:12  Who at each branch has to do what differently on Monday?
+P2  generic hit                  00:03:05  Where does the renewal number come from?
+P3  miss                         -         Can the welcome message be sent without hiring anyone?
+--  unpredicted                  00:14:50  Are the app people just the ones who were going to renew anyway?
+--  unpredicted                  00:21:30  Can we see children's memberships on their own? Families renew them together.
+
+Call 2, renewals deck v2: 1 of 3 specific hits (+1 generic); 0 answered in the deliverable; 1 missed; 2 unpredicted

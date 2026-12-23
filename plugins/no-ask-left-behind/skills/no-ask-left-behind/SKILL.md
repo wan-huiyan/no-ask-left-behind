@@ -3,7 +3,7 @@ name: no-ask-left-behind
 description: "Use when a client deliverable (an analysis, a results page, a deck, a report) has to answer what the client actually asked for across one or more calls or emails, and the work should keep going until it does. Turns the client's asks into a durable numbered checklist from the transcripts, then loops: brainstorm what would close each open ask, dig, rebuild the draft, verify against the checklist (blind number checks, a strict re-score) and with AI clients (/imposter-client, either skill can start the loop), take a default on each open question, and go again, until the only items left need a human ruling, the client's own answer, or a date that has not come. Triggers: 'list his asks and check we met them', 'keep digging until his checklist is met', 'have we met the client's expectation?', 'run this in a loop with the client's asks as goals', 'review our output against what they asked'."
 metadata:
   author: "Huiyan Wan, built with Claude (Anthropic)"
-  version: "2.2.0"
+  version: "2.3.0"
   created: "2026-11-17"
 ---
 
@@ -102,6 +102,12 @@ Against the list:
    draft, never against what exists in a file. Writes three sections: (1) counts by status with the change from the
    last round, (2) items closable now, each with a concrete spec, or "None", (3) rulings needed, merged across every
    defaults file, each with what flips if overruled. Updates only the Status column.
+
+   **Check every recommendation on the draft** in the same pass (no extra agent). Each one must say, on the page:
+   **who acts** (a named team or role), **what changes** (in what they do, not "better insight") and **how we will
+   know** (something the client can observe, not a model score). One that is missing any of the three goes into
+   section 2 with the missing part named. If only the client can say it, for example who owns it, it goes into
+   section 3 instead.
 3. **Whole-draft word sweep** (cheaper model, after every round that edits the draft): search the full text of every
    page, hidden ones included, for the scope and naming words the round touched (what is in the pilot vs a later
    phase, the word used for the period or cycle, the name of each tool or helper, example labels) and list every pair of pages that now
@@ -251,3 +257,5 @@ I do differently next time? Then:
   (scope labelled "later phase" on one page and listed as included on another), which every per-slide check passed;
   one round also added a main slide, which shifted page numbers in the questions log. Added the whole-draft word sweep
   to verify, and the rule to compare rounds by slide id and renumber references before the human reads them.
+- **2.3.0, 2026-12-23.** The strict re-score also checks every recommendation for who acts, what changes and how we will
+  know. The three questions come from the author's retired client-proposal-slide skill.

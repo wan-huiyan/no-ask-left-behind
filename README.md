@@ -1,16 +1,38 @@
 # no-ask-left-behind + imposter-client
 
-Two Claude Code skills for client deliverables (decks, results pages, reports). They run as **one loop**, and either
-one can start it:
+**Write down what your client will ask, before the call. Then check it against what they did ask.**
 
-- **`/no-ask-left-behind`**: did we answer what the client asked? It turns their asks into a checklist and keeps going in
-  rounds until every ask is met or waits on a person, the client or a date.
-- **`/imposter-client`**: will it land? AI clients for the client's own people read the rendered deliverable and
-  score every slide on understanding, trust and happiness.
+For analysts and consultants who send decks, reports or results pages to a client and have transcripts of the client
+calls. `/imposter-client` builds AI clients for the client's own people, lets them read your deck and saves the
+questions they expect. After the call those predictions are scored, misses included. `/no-ask-left-behind` keeps a
+checklist of every ask and works in rounds until each one is met or waits on a person.
 
-> **Renamed in 1.2.0.** `dig-till-done` is now `no-ask-left-behind`, and `client-stand-ins` is now `imposter-client`
-> ("stand-ins" are now "AI clients"). The old repo address redirects here. If you installed an earlier version,
-> remove it and install again with the commands below.
+## The check, on an invented call
+
+In this example the AI client has three questions saved before the call. After the call they are scored like this:
+
+| Predicted or asked | Verdict |
+|---|---|
+| P1: Who at each branch has to do what differently on Monday? | specific hit |
+| P2: Where does the renewal number come from? | generic hit (any reader would ask it) |
+| P3: Can the welcome message be sent without hiring anyone? | miss |
+| Are the app people just the ones who were going to renew anyway? | unpredicted |
+| Can we see children's memberships on their own? Families renew them together. | unpredicted |
+
+```text
+Call 2, renewals deck v2: 1 of 3 specific hits (+1 generic); 0 answered in the deliverable; 1 missed; 2 unpredicted
+```
+
+**This example is invented**: the client, both calls, the deck, the predictions and the verdicts. It shows how scoring works, not how
+accurate the AI clients are. **No hit rate from real client calls is published here**, so treat a prediction as a
+rehearsal question, not a forecast. Both transcripts, the saved predictions and the score sheet are in
+[examples/scoring](examples/scoring/README.md); run `python3 examples/scoring/tally.py`.
+
+## The second half: did we answer what they asked?
+
+`/no-ask-left-behind` turns the calls into a checklist, one row per ask with the client's exact quote, then loops:
+brainstorm, dig, verify, until nothing more can be closed without a person. Each recommendation on the draft must also
+say **who acts, what changes, and how we will know**. The two skills run as one loop, and either one can start it.
 
 [![license](https://img.shields.io/github/license/wan-huiyan/no-ask-left-behind)](LICENSE)
 [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/no-ask-left-behind)](https://github.com/wan-huiyan/no-ask-left-behind/commits)
@@ -40,7 +62,8 @@ Claude Code:
 Without the plugin system, copy the two skill folders:
 
 ```bash
-git clone https://github.com/wan-huiyan/no-ask-left-behind.git /tmp/no-ask-left-behind
+git clone --depth 1 https://github.com/wan-huiyan/no-ask-left-behind.git /tmp/no-ask-left-behind
+mkdir -p ~/.claude/skills
 cp -R /tmp/no-ask-left-behind/plugins/no-ask-left-behind/skills/no-ask-left-behind ~/.claude/skills/
 cp -R /tmp/no-ask-left-behind/plugins/no-ask-left-behind/skills/imposter-client ~/.claude/skills/
 ```
@@ -130,6 +153,13 @@ profile's changelog before the profile is refreshed from the call.
 
 ## Version history
 
+Renamed in 1.2.0: `dig-till-done` is now `no-ask-left-behind`, and `client-stand-ins` is now `imposter-client`
+("stand-ins" are now "AI clients"). The old repo address redirects here. If you installed an earlier version,
+remove it and install again with the commands above.
+
+- **1.6.0** (2026-12-23): `no-ask-left-behind` 2.3.0 checks that every recommendation says who acts, what changes and
+  how we will know. A worked score sheet on an invented call, with a script that checks its quotes and counts it. The
+  README now opens with the prediction check. `imposter-client` is unchanged.
 - **1.5.0** (2026-12-23): `no-ask-left-behind` 2.2.0 (used privately since 5 Dec). After each round that edits the draft, a
   search of the whole draft finds pages that now contradict each other, which slide-by-slide checks miss. Rounds are
   compared by a stable slide id, not by page number, and the loop stops if a round does not reduce the slides below 4.

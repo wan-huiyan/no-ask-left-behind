@@ -1,0 +1,31 @@
+{
+  "call": "Call 2",
+  "deliverable": "renewals deck v2",
+  "predictions": [
+    {
+      "id": "P1",
+      "text": "Who at each branch has to do what differently on Monday?",
+      "verdict": "hit",
+      "generic": false,
+      "time": "00:09:12",
+      "quote": "So what does the manager at the east branch actually do on Monday? Who sends this message?"
+    },
+    {
+      "id": "P2",
+      "text": "Where does the renewal number come from?",
+      "verdict": "hit",
+      "generic": true,
+      "time": "00:03:05",
+      "quote": "Just so I know, where is that renewal number from?"
+    },
+    {
+      "id": "P3",
+      "text": "Can the welcome message be sent without hiring anyone?",
+      "verdict": "miss"
+    }
+  ],
+  "unpredicted": [
+    { "time": "00:14:50", "quote": "Are the app people just the ones who were going to renew anyway?" },
+    { "time": "00:21:30", "quote": "Can we see children's memberships on their own? Families renew them together." }
+  ]
+}
