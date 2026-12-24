@@ -144,6 +144,22 @@ profile's changelog before the profile is refreshed from the call.
   render.
 - **"I trust it" is not verification.** Numbers still go through the number check.
 
+## With and without the skill
+
+One part tested so far: can `/imposter-client` predict the next questions better than simply asking? We gave agents a real
+public committee hearing and asked for ten questions members would raise at the next one. Then we counted how many were
+really asked, leaving out questions anyone could guess. Three runs each, marked blind:
+
+| Hearing | Model | With the skill | Without |
+|---|---|---|---|
+| Pensions | Opus 5.6 | 6.8 of 10 | 6.5 |
+| | Sonnet 5.6 | 6.8 | 6.8 |
+| Child poverty in Wales | Opus 5.6 | 4.3 | 4.7 |
+| | Sonnet 5.6 | 4.7 | 4.7 |
+
+**No gain.** From one transcript, an agent predicts just as well without the skill. The checklist loop, and scoring a deck
+slide by slide, were not tested this way. [Transcripts, answers and scores](proof/with-and-without/).
+
 ## Limitations
 
 - AI clients are only as good as their profiles. With one short call behind a profile, expect guesses marked inferred.
