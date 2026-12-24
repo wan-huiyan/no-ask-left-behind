@@ -29,7 +29,8 @@ rehearsal question, not a forecast. Both transcripts, the saved predictions and 
 [examples/scoring](examples/scoring/README.md); run `python3 examples/scoring/tally.py`.
 
 A stand-in test on public parliamentary hearings is set out in [examples/hearings](examples/hearings/README.md). It
-has not been run, and it would not replace a test on real client calls.
+was run on 24 December 2026 and showed no gain from the skill ([result](#with-and-without-the-skill)). It does not
+replace a test on real client calls.
 
 ## The second half: did we answer what they asked?
 

@@ -15,7 +15,7 @@ Each score is the average of three runs, each marked by two markers. With three 
 - Both sides got the same task and files. The only difference: one side was first told to read `imposter-client/SKILL.md` as of commit `864c3fb`, as "a guide for this kind of work, use what helps".
 - The scoring sheet was written before any run. It was written by an agent that had read the skill, so it may favour what the skill looks for.
 - Two Opus 5.6 agents marked the answers without being told which side wrote them. They got the answers in opposite orders.
-- Every run is published here, whichever way it went. An earlier round on a smaller model is left out, because it is no longer the kind of model people use for this.
+- Every run is published here, whichever way it went.
 - The hearings are real and public: two House of Commons committee sessions in November and December 2026. The task was to read one session and predict what members would ask at the next. The key is what they did ask.
 - Contains Parliamentary information licensed under the Open Parliament Licence v3.0.
 - This tests one part of the method, predicting questions. It does not test the checklist, or scoring a deck.
