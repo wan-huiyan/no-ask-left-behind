@@ -1,13 +1,31 @@
 # no-ask-left-behind + imposter-client
 
-**Write down what your client will ask, before the call. Then check it against what they did ask.**
+**Put every ask from your client calls on one list, and keep going until each one is met or waits on a person.**
 
 For analysts and consultants who send decks, reports or results pages to a client and have transcripts of the client
-calls. `/imposter-client` builds AI clients for the client's own people, lets them read your deck and saves the
-questions they expect. After the call those predictions are scored, misses included. `/no-ask-left-behind` keeps a
-checklist of every ask and works in rounds until each one is met or waits on a person.
+calls. `/no-ask-left-behind` turns the calls into a checklist, one row per ask with the client's exact quote, then loops:
+brainstorm, dig, verify, until nothing more can be closed without a person. Each recommendation on the draft must also
+say **who acts, what changes, and how we will know**.
 
-## The check, on an invented call
+On its first client run (before the two skills were joined), the checklist loop took 84 asks from two calls through
+five rounds in one evening (17 Nov 2026); met went 38 → 62 → 65 → 67 over four strict re-scores, and the loop stopped
+itself. Later rounds took it to 70 the next day; a sixth re-score, after slides were cut a day later, read 69.
+
+[![license](https://img.shields.io/github/license/wan-huiyan/no-ask-left-behind)](LICENSE)
+[![last commit](https://img.shields.io/github/last-commit/wan-huiyan/no-ask-left-behind)](https://github.com/wan-huiyan/no-ask-left-behind/commits)
+[![Tests](https://github.com/wan-huiyan/no-ask-left-behind/actions/workflows/test.yml/badge.svg)](https://github.com/wan-huiyan/no-ask-left-behind/actions/workflows/test.yml)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-skills-orange)](https://claude.com/claude-code)
+
+![One loop, two skills](docs/promo.gif)
+
+## The other half: a rehearsal before the call
+
+`/imposter-client` builds AI clients for the client's own people, lets them read your deck and saves the questions they
+expect. After the call those predictions are scored, misses included. The two skills run as one loop, and either one can
+start it. The rehearsal finds gaps in the deck; it is not a forecast. In our test its predictions were
+[no better than plain Claude's](#with-and-without-the-skill).
+
+### The score sheet, on an invented call
 
 In this example the AI client has three questions saved before the call. After the call they are scored like this:
 
@@ -31,19 +49,6 @@ rehearsal question, not a forecast. Both transcripts, the saved predictions and 
 A stand-in test on public parliamentary hearings is set out in [examples/hearings](examples/hearings/README.md). It
 was run on 24 December 2026 and showed no gain from the skill ([result](#with-and-without-the-skill)). It does not
 replace a test on real client calls.
-
-## The second half: did we answer what they asked?
-
-`/no-ask-left-behind` turns the calls into a checklist, one row per ask with the client's exact quote, then loops:
-brainstorm, dig, verify, until nothing more can be closed without a person. Each recommendation on the draft must also
-say **who acts, what changes, and how we will know**. The two skills run as one loop, and either one can start it.
-
-[![license](https://img.shields.io/github/license/wan-huiyan/no-ask-left-behind)](LICENSE)
-[![last commit](https://img.shields.io/github/last-commit/wan-huiyan/no-ask-left-behind)](https://github.com/wan-huiyan/no-ask-left-behind/commits)
-[![Tests](https://github.com/wan-huiyan/no-ask-left-behind/actions/workflows/test.yml/badge.svg)](https://github.com/wan-huiyan/no-ask-left-behind/actions/workflows/test.yml)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-skills-orange)](https://claude.com/claude-code)
-
-![One loop, two skills](docs/promo.gif)
 
 ## The pain
 
@@ -108,10 +113,6 @@ You:    Interview the AI clients on this rendered deck.            ← /imposter
 Also stop if a round does not reduce the set of slides below 4: its own edits may have created the new low scores.
 
 Say which one stopped it. Happy at the round cap is not the same as passed. Do not stop on a met count.
-
-On its first client run (before the two skills were joined), the checklist loop took 84 asks from two calls through
-five rounds in one evening (17 Nov 2026); met went 38 → 62 → 65 → 67 over four strict re-scores, and the loop stopped
-itself. Later rounds took it to 70 the next day; a sixth re-score, after slides were cut a day later, read 69.
 
 ## Who does what in a round
 
