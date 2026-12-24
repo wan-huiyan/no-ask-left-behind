@@ -28,6 +28,10 @@ accurate the AI clients are. **No hit rate from real client calls is published h
 rehearsal question, not a forecast. Both transcripts, the saved predictions and the score sheet are in
 [examples/scoring](examples/scoring/README.md); run `python3 examples/scoring/tally.py`.
 
+A stand-in test on public parliamentary hearings is set out in [examples/hearings](examples/hearings/README.md). It
+was run on 24 December 2026 and showed no gain from the skill ([result](#with-and-without-the-skill)). It does not
+replace a test on real client calls.
+
 ## The second half: did we answer what they asked?
 
 `/no-ask-left-behind` turns the calls into a checklist, one row per ask with the client's exact quote, then loops:
@@ -141,6 +145,22 @@ profile's changelog before the profile is refreshed from the call.
   render.
 - **"I trust it" is not verification.** Numbers still go through the number check.
 
+## With and without the skill
+
+One part tested so far: can `/imposter-client` predict the next questions better than simply asking? We gave agents a real
+public committee hearing and asked for ten questions members would raise at the next one. Then we counted how many were
+really asked, leaving out questions anyone could guess. Three runs each, marked blind:
+
+| Hearing | Model | With the skill | Without |
+|---|---|---|---|
+| Pensions | Opus 5.6 | 6.8 of 10 | 6.5 |
+| | Sonnet 5.6 | 6.8 | 6.8 |
+| Child poverty in Wales | Opus 5.6 | 4.3 | 4.7 |
+| | Sonnet 5.6 | 4.7 | 4.7 |
+
+**No gain.** From one transcript, an agent predicts just as well without the skill. The checklist loop, and scoring a deck
+slide by slide, were not tested this way. [Transcripts, answers and scores](proof/with-and-without/).
+
 ## Limitations
 
 - AI clients are only as good as their profiles. With one short call behind a profile, expect guesses marked inferred.
@@ -157,6 +177,7 @@ Renamed in 1.2.0: `dig-till-done` is now `no-ask-left-behind`, and `client-stand
 ("stand-ins" are now "AI clients"). The old repo address redirects here. If you installed an earlier version,
 remove it and install again with the commands above.
 
+- **1.6.1** (2026-12-24): publishes a blind test of question predicting, with and without the skill (no gain), and updates the bundled description checker. The skills themselves are unchanged.
 - **1.6.0** (2026-12-23): `no-ask-left-behind` 2.3.0 checks that every recommendation says who acts, what changes and
   how we will know. A worked score sheet on an invented call, with a script that checks its quotes and counts it. The
   README now opens with the prediction check. `imposter-client` is unchanged.
