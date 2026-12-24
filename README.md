@@ -176,6 +176,7 @@ Renamed in 1.2.0: `dig-till-done` is now `no-ask-left-behind`, and `client-stand
 ("stand-ins" are now "AI clients"). The old repo address redirects here. If you installed an earlier version,
 remove it and install again with the commands above.
 
+- **1.6.1** (2026-12-24): publishes a blind test of question predicting, with and without the skill (no gain), and updates the bundled description checker. The skills themselves are unchanged.
 - **1.6.0** (2026-12-23): `no-ask-left-behind` 2.3.0 checks that every recommendation says who acts, what changes and
   how we will know. A worked score sheet on an invented call, with a script that checks its quotes and counts it. The
   README now opens with the prediction check. `imposter-client` is unchanged.
